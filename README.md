@@ -60,6 +60,8 @@ och zontabellen.
 - **Byta ordning:** tryck *Ändra ordning*, så får varje skytt ett handtag (**☰**). Dra i handtaget
   och tryck *Klar med ordningen*. Numret sitter på **tavlan**, inte på personen — den som
   hamnar på tredje raden får nummer 3.
+- **Ändra uppgifter:** byter instruktör, plats, datum eller prov i efterhand. Med resultat
+  inne går provet bara att byta mellan AK 50 m och 30 m, som räknar på samma zoner.
 - **Filtrera:** när första resultatet är inne visas *Alla · Godkända · Underkända · Ej klara*
   över listan. Godkänd på något försök räcker, och tavelnumren ändras inte.
 - **Registrera i två steg eller ett:** välj överst i listan eller under Appinställningar.

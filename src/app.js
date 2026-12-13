@@ -223,25 +223,7 @@ function ritaNy() {
   const personer = lager.personer();
   const ordning = vy.valda || [];       // ibockningsordningen ÄR skjutordningen
   const valda = new Set(ordning);
-  app.innerHTML = `
-    <label class="falt">Prov
-      <select id="gren">
-        <option value="pist">Pistol — Delmoment 14, BAS</option>
-        <option value="ak">Automatkarbin — Delmoment 12, Bas (50 m)</option>
-        <!-- 30 m är undantaget: det skjuts när ingen 50-metersbana finns att
-             tillgå, och kravet på poängkvot är då 1,3 i stället för 1,0. -->
-        <option value="ak30">Automatkarbin — Delmoment 12, Bas (30 m)</option>
-      </select>
-    </label>
-    <div class="knapprad">
-      <label class="falt" style="flex:1">Datum
-        <input type="date" id="datum" value="${lokaltDatum()}">
-      </label>
-    </div>
-    <!-- Inga platshållartexter och ingen autoifyllning: i mörker går grå
-         exempeltext inte att skilja från något som redan står i rutan. -->
-    <label class="falt">Plats<input type="text" id="plats" autocomplete="off"></label>
-    <label class="falt">Instruktör<input type="text" id="instruktor" autocomplete="off"></label>
+  app.innerHTML = `${uppgiftsfalt()}
 
     <h2>Deltagare i skjutordning</h2>
     <p class="dampad liten">Numret följer ordningen du bockar i dem, och är
@@ -274,6 +256,74 @@ function ritaNy() {
          ? ` (${valda.size} ${valda.size === 1 ? 'skytt' : 'skyttar'})` : ''}</button>
     <div class="knapprad">
       <button class="knapp liten" data-spara-ny="1">Spara utan att starta</button>
+    </div>`;
+}
+
+/**
+ * Prov, datum, plats och instruktör — samma fält när omgången läggs upp och
+ * när den rättas i efterhand. `grenar` begränsar provvalet; utan den finns
+ * alla tre.
+ */
+function uppgiftsfalt(grenar = ['pist', 'ak', 'ak30']) {
+  const text = {
+    pist: 'Pistol — Delmoment 14, BAS',
+    ak: 'Automatkarbin — Delmoment 12, Bas (50 m)',
+    // 30 m är undantaget: det skjuts när ingen 50-metersbana finns att
+    // tillgå, och kravet på poängkvot är då 1,3 i stället för 1,0.
+    ak30: 'Automatkarbin — Delmoment 12, Bas (30 m)',
+  };
+  return `
+    <label class="falt">Prov
+      <select id="gren">
+        ${grenar.map((g) => `<option value="${g}">${text[g]}</option>`).join('')}
+      </select>
+    </label>
+    <div class="knapprad">
+      <label class="falt" style="flex:1">Datum
+        <input type="date" id="datum" value="${lokaltDatum()}">
+      </label>
+    </div>
+    <!-- Inga platshållartexter och ingen autoifyllning: i mörker går grå
+         exempeltext inte att skilja från något som redan står i rutan. -->
+    <label class="falt">Plats<input type="text" id="plats" autocomplete="off"></label>
+    <label class="falt">Instruktör<input type="text" id="instruktor" autocomplete="off"></label>`;
+}
+
+// ------------------------------------------------------- ändra uppgifter
+
+/**
+ * Rättar prov, datum, plats och instruktör i en omgång som redan finns —
+ * instruktören byts, eller platsen skrevs fel kvällen innan.
+ *
+ * Provet går bara att byta till ett med samma zoner när omgången har
+ * resultat: AK 50 m och 30 m räknar likadant och skiljer sig bara i kravet,
+ * men pistolens träffar betyder ingenting som automatkarbin.
+ */
+function ritaUppgifter() {
+  const o = lager.omgang(vy.omgangId);
+  if (!o) return gaTill('start');
+  sattRubrik('Ändra uppgifter');
+  underrubrik.textContent = `${PROV[o.gren].namn} ${o.datum}`;
+  hemKnapp.hidden = false;
+
+  const harResultat = lager.resultat(o.id).length > 0;
+  const zoner = (g) => JSON.stringify(PROV[g].grupper);
+  const grenar = ['pist', 'ak', 'ak30']
+    .filter((g) => !harResultat || zoner(g) === zoner(o.gren));
+  app.innerHTML = uppgiftsfalt(grenar)
+    + (harResultat && o.gren === 'pist'
+      ? '<p class="dampad liten">Provet kan inte bytas när det finns resultat.</p>'
+      : harResultat
+        ? '<p class="dampad liten">Med resultat kan provet bara bytas mellan 50 och 30 m. '
+          + 'Godkänt räknas om efter det nya kravet.</p>'
+        : '');
+  for (const falt of ['gren', 'datum', 'plats', 'instruktor']) {
+    app.querySelector('#' + falt).value = vy[falt] ?? o[falt] ?? '';
+  }
+  bottenrad.innerHTML = `
+    <button class="knapp primar" data-spara-uppgifter="1">Spara</button>
+    <div class="knapprad">
+      <button class="knapp liten" data-vy="omgang-ater">Avbryt</button>
     </div>`;
 }
 
@@ -371,6 +421,7 @@ function ritaOmgang() {
       <button class="knapp liten" data-lagg-till="1">+ Lägg till skytt</button>
       ${o.deltagare.length > 1
         ? '<button class="knapp liten" data-flyttlage="pa">Ändra ordning</button>' : ''}
+      <button class="knapp liten" data-andra-uppgifter="1">Ändra uppgifter</button>
     </div>
     <div class="regval" role="group" aria-labelledby="regvalrubrik">
       <span class="rubrik" id="regvalrubrik">Registrera tid &amp; Poäng</span>
@@ -1257,6 +1308,7 @@ function rita() {
   else if (vy.namn === 'export') ritaExportval();
   else if (vy.namn === 'anvisning') ritaAnvisning();
   else if (vy.namn === 'lagg-till') ritaLaggTill();
+  else if (vy.namn === 'uppgifter') ritaUppgifter();
   else if (vy.namn === 'dok') ritaDokument();
   } catch (fel) {
     ritaFel();
@@ -1381,7 +1433,7 @@ document.addEventListener('click', async (ev) => {
     '[data-format], [data-historik], [data-nytt-forsok], [data-soptunna], [data-kopia], ' +
     '[data-radera-allt], [data-radera-alla-skyttar], [data-skriv-ut], [data-anvisning], ' +
     '[data-lagg-till], [data-lagg-in], [data-flyttlage], [data-dok], [data-import], ' +
-    '[data-uppdatera], [data-andra-forsok], [data-ta-bort-forsok], [data-filter], [data-arbetssatt], [data-tidfalt], ' +
+    '[data-uppdatera], [data-andra-forsok], [data-ta-bort-forsok], [data-andra-uppgifter], [data-spara-uppgifter], [data-filter], [data-arbetssatt], [data-tidfalt], ' +
     '.zonknapp');
   if (!t) return;
   const d = t.dataset;
@@ -1524,6 +1576,21 @@ document.addEventListener('click', async (ev) => {
     return ritaPaPlats();
   }
   if (d.laggTill) return gaTill('lagg-till', { omgangId: vy.omgangId, lage: vy.lage });
+  if (d.andraUppgifter) return gaTill('uppgifter', { omgangId: vy.omgangId, lage: vy.lage });
+  if (d.sparaUppgifter) {
+    spegla();
+    const o = lager.omgang(vy.omgangId);
+    if (!vy.datum) {
+      app.querySelector('#datum').classList.add('saknas');
+      return flash('Datum måste fyllas i.');
+    }
+    lager.andraOmgang(o.id, {
+      gren: vy.gren, datum: vy.datum,
+      plats: vy.plats.trim(), instruktor: vy.instruktor.trim(),
+    });
+    flash('Uppgifterna är sparade.');
+    return gaTill('omgang', { omgangId: o.id, lage: vy.lage }, true);
+  }
   if (d.laggIn) {
     const o = lager.omgang(vy.omgangId);
     lager.andraOmgang(o.id, { deltagare: [...o.deltagare, d.laggIn] });

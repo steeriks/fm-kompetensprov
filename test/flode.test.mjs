@@ -329,6 +329,63 @@ test('ett tryck i formulärets fält ritar inte om det', () => {
     'ibockningen får inte nollas av ett tryck bredvid');
 });
 
+// --- uppgifterna i en befintlig omgång går att rätta -------------------------
+
+test('instruktör, plats och datum går att ändra i en befintlig omgång', () => {
+  starta();
+  klicka('+ Ny omgång');
+  doc.querySelector('#plats').value = 'Hätilä';
+  doc.querySelector('#instruktor').value = 'A. Andersson';
+  klicka('Ek, Anna');
+  klicka('Starta omgången');
+
+  klicka('Ändra uppgifter');
+  assert.equal(doc.querySelector('#instruktor').value, 'A. Andersson', 'formuläret visar det sparade');
+  doc.querySelector('#instruktor').value = ' S. Eriksson ';
+  doc.querySelector('#plats').value = 'Kungsängen';
+  doc.querySelector('#datum').value = '2026-12-20';
+  klicka('Spara');
+
+  const o = lagret().omgangar[0];
+  assert.equal(o.instruktor, 'S. Eriksson');
+  assert.equal(o.plats, 'Kungsängen');
+  assert.equal(o.datum, '2026-12-20');
+  assert.ok(knapp('Ändra uppgifter'), 'tillbaka i vallistan');
+});
+
+test('utan datum sparas ingenting', () => {
+  starta();
+  klicka('+ Ny omgång');
+  klicka('Ek, Anna');
+  klicka('Starta omgången');
+  const fore = lagret().omgangar[0].datum;
+  klicka('Ändra uppgifter');
+  doc.querySelector('#datum').value = '';
+  klicka('Spara');
+  assert.equal(lagret().omgangar[0].datum, fore);
+  assert.ok(doc.querySelector('#datum'), 'formuläret står kvar');
+});
+
+test('provet byts fritt utan resultat, men bara mellan AK 50 och 30 m med', () => {
+  starta();
+  klicka('+ Ny omgång');
+  klicka('Ek, Anna');
+  klicka('Starta omgången');
+  klicka('Ändra uppgifter');
+  const grenar = () => [...doc.querySelectorAll('#gren option')].map((x) => x.value);
+  assert.deepEqual(grenar(), ['pist', 'ak', 'ak30'], 'ingenting inknappat: alla prov');
+  doc.querySelector('#gren').value = 'ak';
+  klicka('Spara');
+  assert.equal(lagret().omgangar[0].gren, 'ak');
+
+  // Ett påbörjat försök räcker för att pistolen ska försvinna ur valet.
+  nastaIListan();
+  klicka('1');
+  klicka('Spara & tillbaka');
+  klicka('Ändra uppgifter');
+  assert.deepEqual(grenar(), ['ak', 'ak30']);
+});
+
 // --- importen inifrån en omgång: listans ordning ÄR skjutordningen ---------
 
 test('en lista importerad i en omgång bockar i skyttarna i listans ordning', () => {

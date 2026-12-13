@@ -241,6 +241,7 @@ skjutlaget.
 | `tid` | `ritaTid` | Sifferknappsats. Pilarna i rubriken stegar en tavla åt vardera hållet. |
 | `poang` | `ritaPoang` | Zonknappar, summering, utfall. I samlat arbetssätt även tiden. |
 | `lagg-till` | `ritaLaggTill` | Fyller på en pågående omgång. |
+| `uppgifter` | `ritaUppgifter` | Rättar prov, datum, plats och instruktör. Med resultat bara byte mellan prov med samma zoner (AK 50/30 m). |
 | `anvisning` | `ritaAnvisning` | Regelverkets anvisning per prov. |
 | `export` | `ritaExportval` | Fyra format plus förhandsgranskning. |
 | `register` | `ritaRegister` | Skytteregistret. Långt tryck raderar, som på startsidan. |
