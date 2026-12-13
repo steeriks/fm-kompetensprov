@@ -308,6 +308,27 @@ test('en fil läses in i telefonen och hamnar i samma ruta som en inklistring', 
   assert.equal(lagret().personer.length, 2);
 });
 
+// --- ett tryck i ett fält är inte ett tryck på en knapp ----------------------
+
+test('ett tryck i formulärets fält ritar inte om det', () => {
+  // body bar en gång data-vy med vyns namn, och varje klick på sidan
+  // matchade då navigeringsknapparnas [data-vy] — formuläret ritades om och
+  // det ifyllda försvann innan tangentbordet hann upp.
+  starta();
+  klicka('+ Ny omgång');
+  klicka('Craf, Cia');
+  for (const id of ['gren', 'datum', 'plats', 'instruktor']) {
+    const falt = doc.querySelector('#' + id);
+    falt.click();
+    assert.equal(doc.querySelector('#' + id), falt, `trycket i #${id} ritade om formuläret`);
+  }
+  doc.querySelector('#plats').value = 'Hätilä';
+  doc.querySelector('#app h2').click();          // ett tryck på tom yta
+  assert.equal(doc.querySelector('#plats').value, 'Hätilä');
+  assert.match(knapp('Starta omgången').textContent, /1 skytt/,
+    'ibockningen får inte nollas av ett tryck bredvid');
+});
+
 // --- importen inifrån en omgång: listans ordning ÄR skjutordningen ---------
 
 test('en lista importerad i en omgång bockar i skyttarna i listans ordning', () => {

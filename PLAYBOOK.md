@@ -362,6 +362,11 @@ Hashen tillåter bara det inbakade skriptet och stoppar `onerror` och andra inli
   `lagring.js` egen `VERSION` och gav ett `SyntaxError` som välte hela appen i jsdom — men
   först i den *byggda* filen, aldrig när `src/` kördes som moduler. Appens utgåva heter
   därför `UTGAVA`.
+- **Klickhanteraren letar uppåt med `closest()` efter `data-`-attributen.** Ett sådant
+  attribut på en förälder gör varje tryck under den till en knapptryckning. I 1.4.2 bar
+  `<body>` `data-vy` för CSS:ens skull, och varje tryck i *Ny omgång* — även i ett textfält —
+  ritade om formuläret. Lägesmarkeringar på `body` heter därför `data-aktuell-vy`. Proven
+  satte fältens värden utan att trycka i dem och såg aldrig felet.
 
 ## Exporten
 

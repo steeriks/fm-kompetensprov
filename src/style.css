@@ -51,7 +51,7 @@ header .under { display: block; font-size: 0.8rem; color: var(--dampad); font-we
 #rubriktext {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
 }
-body[data-vy="tid"] header .under, body[data-vy="poang"] header .under {
+body[data-aktuell-vy="tid"] header .under, body[data-aktuell-vy="poang"] header .under {
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 /* Tavelnumret i rubriken får samma färg som i listan, så att blicken hittar
@@ -498,11 +498,11 @@ label.falt input.saknas { border-color: var(--underkand); }
 
 /* Utgåvan lämnar raden i inmatningsvyerna, så att namnet får hela bredden
    mellan pilarna. Den står kvar i hörnet och går fortfarande att läsa av. */
-body[data-vy="tid"] header, body[data-vy="poang"] header { position: sticky; }
-body[data-vy="tid"] .utgava, body[data-vy="poang"] .utgava {
+body[data-aktuell-vy="tid"] header, body[data-aktuell-vy="poang"] header { position: sticky; }
+body[data-aktuell-vy="tid"] .utgava, body[data-aktuell-vy="poang"] .utgava {
   position: absolute; top: calc(0.25rem + env(safe-area-inset-top)); right: 0.5rem;
 }
-body[data-vy="tid"] header h1, body[data-vy="poang"] header h1 { flex: 1; }
+body[data-aktuell-vy="tid"] header h1, body[data-aktuell-vy="poang"] header h1 { flex: 1; }
 
 /* Låga skärmar: hela knappsatsen ska nås utan att skrolla. Står sist i arket,
    annars vinner grundreglerna för samma element. */
@@ -511,7 +511,7 @@ body[data-vy="tid"] header h1, body[data-vy="poang"] header h1 { flex: 1; }
   .bottenrad { gap: 0.3rem; padding-top: 0.35rem; }
   .bottenrad .knapp.primar { min-height: 48px; padding-top: 0.4rem; padding-bottom: 0.4rem; }
   .bottenrad .knapprad { margin: 0.1rem 0; }
-  body[data-vy="tid"] main, body[data-vy="poang"] main { padding-top: 0.4rem; }
+  body[data-aktuell-vy="tid"] main, body[data-aktuell-vy="poang"] main { padding-top: 0.4rem; }
   .knappsats { gap: 0.35rem; }
   .tidfalt { min-height: 48px; margin-bottom: 0.35rem; }
   .tidpanel > .knapp { margin-top: 0.35rem; }

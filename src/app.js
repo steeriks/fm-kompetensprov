@@ -1241,8 +1241,10 @@ function rita() {
     flash('Ändringen sparades inte. Försöket är oförändrat.', 4);
   }
   if (!avAnnanFlik) lager.stadaTommaOmtag(iArbete ? iArbete.id : null);
-  // Rubriken får hålla sig kortare där knappsatsen behöver höjden.
-  document.body.dataset.vy = vy.namn;
+  // Rubriken får hålla sig kortare där knappsatsen behöver höjden. Inte
+  // `data-vy`: det är navigeringsknapparnas attribut, och på <body> matchade
+  // varje tryck på sidan — även i ett textfält — och ritade om vyn.
+  document.body.dataset.aktuellVy = vy.namn;
   try {
   if (vy.namn === 'start') ritaStart();
   else if (vy.namn === 'ny') ritaNy();

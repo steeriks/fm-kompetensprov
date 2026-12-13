@@ -19,13 +19,13 @@
      bygg.py byter skriptkällan mot en hash av det inbakade skriptet. Därmed
      körs bara appens egen kod, och aldrig ett onerror-attribut i inläst data.
      Öppnad som lös fil gäller hashen och data:-ikonen på samma sätt. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r5vybixgm28uzzSf8VuArawFNkRtYTfn/pBi++IW9mg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gUhGBV2jW/d+bxf+5W3IgHLi8CHijCLDHXxJjnlKZsw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FM kompetensprov</title>
 <!-- Versionen skrivs bara i package.json; bygg.py byter innehållet här mot
      numret därifrån, precis som cachenamnet i sw.js. Lämna "utveckling"
      stående i src/ — den som serverar src/ direkt kör inte en utgåva. -->
-<meta name="version" content="1.4.2">
+<meta name="version" content="1.4.3">
 <meta name="description" content="Instruktörsverktyg för Försvarsmaktens kompetensprov, pistol och automatkarbin.">
 <meta name="theme-color" content="#0b0d0c">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -88,7 +88,7 @@ header .under { display: block; font-size: 0.8rem; color: var(--dampad); font-we
 #rubriktext {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
 }
-body[data-vy="tid"] header .under, body[data-vy="poang"] header .under {
+body[data-aktuell-vy="tid"] header .under, body[data-aktuell-vy="poang"] header .under {
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 /* Tavelnumret i rubriken får samma färg som i listan, så att blicken hittar
@@ -535,11 +535,11 @@ label.falt input.saknas { border-color: var(--underkand); }
 
 /* Utgåvan lämnar raden i inmatningsvyerna, så att namnet får hela bredden
    mellan pilarna. Den står kvar i hörnet och går fortfarande att läsa av. */
-body[data-vy="tid"] header, body[data-vy="poang"] header { position: sticky; }
-body[data-vy="tid"] .utgava, body[data-vy="poang"] .utgava {
+body[data-aktuell-vy="tid"] header, body[data-aktuell-vy="poang"] header { position: sticky; }
+body[data-aktuell-vy="tid"] .utgava, body[data-aktuell-vy="poang"] .utgava {
   position: absolute; top: calc(0.25rem + env(safe-area-inset-top)); right: 0.5rem;
 }
-body[data-vy="tid"] header h1, body[data-vy="poang"] header h1 { flex: 1; }
+body[data-aktuell-vy="tid"] header h1, body[data-aktuell-vy="poang"] header h1 { flex: 1; }
 
 /* Låga skärmar: hela knappsatsen ska nås utan att skrolla. Står sist i arket,
    annars vinner grundreglerna för samma element. */
@@ -548,7 +548,7 @@ body[data-vy="tid"] header h1, body[data-vy="poang"] header h1 { flex: 1; }
   .bottenrad { gap: 0.3rem; padding-top: 0.35rem; }
   .bottenrad .knapp.primar { min-height: 48px; padding-top: 0.4rem; padding-bottom: 0.4rem; }
   .bottenrad .knapprad { margin: 0.1rem 0; }
-  body[data-vy="tid"] main, body[data-vy="poang"] main { padding-top: 0.4rem; }
+  body[data-aktuell-vy="tid"] main, body[data-aktuell-vy="poang"] main { padding-top: 0.4rem; }
   .knappsats { gap: 0.35rem; }
   .tidfalt { min-height: 48px; margin-bottom: 0.35rem; }
   .tidpanel > .knapp { margin-top: 0.35rem; }
@@ -3601,8 +3601,10 @@ function rita() {
     flash('Ändringen sparades inte. Försöket är oförändrat.', 4);
   }
   if (!avAnnanFlik) lager.stadaTommaOmtag(iArbete ? iArbete.id : null);
-  // Rubriken får hålla sig kortare där knappsatsen behöver höjden.
-  document.body.dataset.vy = vy.namn;
+  // Rubriken får hålla sig kortare där knappsatsen behöver höjden. Inte
+  // `data-vy`: det är navigeringsknapparnas attribut, och på <body> matchade
+  // varje tryck på sidan — även i ett textfält — och ritade om vyn.
+  document.body.dataset.aktuellVy = vy.namn;
   try {
   if (vy.namn === 'start') ritaStart();
   else if (vy.namn === 'ny') ritaNy();
