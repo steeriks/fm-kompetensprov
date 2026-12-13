@@ -29,6 +29,7 @@ Tryck **+ Ny omgång**, välj prov, datum, plats och instruktör, och bocka i de
 - *Starta omgången* går direkt in i omgången.
 - *Spara utan att starta* lägger den på startsidan som *ej påbörjad*, så att den kan förberedas i förväg.
 - *Importera lista* härifrån bockar också i skyttarna, och **ordningen i listan blir skjutordningen**.
+- Prov, datum, plats och instruktör går att ändra efteråt med *Ändra uppgifter* överst i omgångens lista.
 
 ## 3. Välj hur du registrerar
 
@@ -79,7 +80,7 @@ En skytt räknas som **godkänd** om något av försöken var godkänt, även om
 - **Omtag:** tryck *+ Nytt försök* på skyttens rad. Appen sätter ingen gräns för antalet försök. Ett omtag du inte knappat något i försvinner av sig självt, och ett påbörjat tas bort med *Ta bort påbörjat försök*.
 - **Lägga till en skytt:** tryck *+ Lägg till skytt* överst i listan. Skytten får nästa lediga tavla.
 - **Byta ordning:** tryck *Ändra ordning* överst i listan, dra i handtaget (**☰**) och tryck *Klar med ordningen*. Numret följer tavlan, inte personen.
-- **Byta instruktör, plats eller datum:** tryck *Ändra uppgifter* överst i listan. Provet går att byta så länge inget är registrerat. Därefter går det bara att byta mellan AK 50 m och 30 m, och godkänt räknas då om efter det nya kravet.
+- **Byta prov, datum, plats eller instruktör:** tryck *Ändra uppgifter* överst i listan, ändra och tryck *Spara*. Provet går att byta fritt så länge inget är inknappat. Därefter går det bara att byta mellan AK 50 m och 30 m, och godkänt räknas då om efter det nya kravet.
 - **Byta skytt medan du knappar tid:** i två steg stegar pilarna bredvid namnet en tavla fram eller tillbaka. Tiden sparas på vägen.
 - **Radera en skytt eller omgång:** håll in raden i skyttelistan eller på startsidan och tryck på soptunnan. Appen frågar först. En raderad skytt tar sina resultat med sig.
 - **⌂** går alltid till startsidan. En påbörjad tid sparas på vägen.
